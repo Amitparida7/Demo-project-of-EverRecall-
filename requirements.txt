@@ -1,0 +1,8 @@
+streamlit
+groq
+python-dotenv
+sqlalchemy
+sentence-transformers
+faiss-cpu
+tiktoken
+pandas
