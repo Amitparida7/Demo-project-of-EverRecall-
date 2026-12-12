@@ -5,7 +5,7 @@ import uuid
 import pandas as pd
 import streamlit as st
 
-from database.db import get_connection
+from database.db import get_connection, initialize_database
 from memory_engine.extractor import process_conversation
 from memory_engine.retriever import answer_with_memory
 from version_control.version_manager import (
@@ -220,6 +220,16 @@ hr {
 # =========================================================
 # DATABASE HELPERS
 # =========================================================
+
+@st.cache_resource
+def ensure_database_initialized():
+    """Initialize SQLite tables once per server startup."""
+    initialize_database()
+    return True
+
+
+ensure_database_initialized()
+
 
 def get_dashboard_data():
     conn = get_connection()
